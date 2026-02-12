@@ -1,0 +1,28 @@
+<h1>Lista de Clientes</h1>
+
+<a href="{% url 'crear_cliente' %}">Nuevo Cliente</a>
+
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+        <th>Direccion</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for c in clientes %}
+    <tr>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.correo }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>
+
+            <a href="{% url 'editar_cliente' c.id %}">Editar</a>
+            <a href="{% url 'eliminar_cliente' c.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
